@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AM Nails — Escuela online de belleza</title>
+<meta name="description" content="Cursos online de uñas, maquillaje, pestañas y más. Pago único, acceso de por vida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#" class="brand" data-go="home"><span class="brand__mark">AM</span><span>AM <em>Nails</em></span></a>
+  <nav class="nav__links">
+    <a href="#" data-go="home">Inicio</a>
+    <a href="#academia" data-go="academia">Academia de uñas</a>
+    <button class="btn btn--gold btn--sm" data-open-pay>Comprar acceso</button>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="view-home" class="view">
+  <div class="hero">
+    <p class="eyebrow">Escuela online de belleza</p>
+    <h1>Aprendé el oficio.<br><em>Elegí tu especialidad.</em></h1>
+    <p class="hero__sub">Clases en video, a tu ritmo, con un solo pago y acceso de por vida.</p>
+  </div>
+  <div class="container">
+    <div class="tabs" id="catTabs" role="tablist"></div>
+    <div class="cats" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- ACADEMIA -->
+<section id="view-academia" class="view" hidden>
+  <div class="hero hero--sm">
+    <p class="eyebrow">AM Academia · Uñas</p>
+    <h1>10 clases para pasar de <em>principiante a profesional</em></h1>
+    <p class="hero__sub">Pago único de <strong>$199.999</strong> · acceso de por vida a todas las clases.</p>
+    <button class="btn btn--gold" data-open-pay id="heroBuy">Comprar acceso</button>
+  </div>
+  <div class="container">
+    <div class="tabs" id="lvlTabs"></div>
+    <div class="grid" id="cursosGrid"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">© <span id="year"></span> AM Nails · <a href="mailto:hola@amnails.com">hola@amnails.com</a></footer>
+
+<!-- MODAL CLASE -->
+<div class="overlay" id="classOv"><div class="modal" role="dialog" aria-modal="true">
+  <button class="modal__x" data-close aria-label="Cerrar">✕</button>
+  <p class="eyebrow" id="cTag"></p><h3 id="cTitle"></h3>
+  <div class="thumb thumb--lg" id="cThumb"></div>
+  <p id="cDesc" class="muted"></p>
+  <div id="cAction"></div>
+</div></div>
+
+<!-- MODAL PAGO -->
+<div class="overlay" id="payOv"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="payT">
+  <button class="modal__x" data-close aria-label="Cerrar">✕</button>
+  <p class="eyebrow">Pago único</p><h3 id="payT">Activá tu acceso</h3>
+  <p class="price">$199.999 <span>acceso de por vida</span></p>
+  <form id="payForm" novalidate>
+    <label class="field"><span>Nivel con el que querés empezar</span>
+      <select name="nivel"><option>Inicial</option><option>Intermedio</option><option>Experta</option></select></label>
+    <label class="field"><span>Nombre del titular</span><input name="nombre" autocomplete="cc-name" required></label>
+    <label class="field"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="field"><span>Número de tarjeta <b id="brand"></b></span>
+      <input name="numero" id="num" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="cc-number" required></label>
+    <div class="row">
+      <label class="field"><span>Vencimiento</span><input name="venc" id="exp" inputmode="numeric" placeholder="MM/AA" autocomplete="cc-exp" required></label>
+      <label class="field"><span>CVV</span><input name="cvv" id="cvv" inputmode="numeric" placeholder="123" autocomplete="cc-csc" required></label>
+    </div>
+    <label class="field"><span>DNI del titular</span><input name="dni" id="dni" inputmode="numeric" placeholder="Sin puntos" required></label>
+    <p class="error" id="payErr" role="alert" hidden></p>
+    <button class="btn btn--gold btn--full" id="payBtn" type="submit">Confirmar pago — $199.999</button>
+    <p class="fine" id="demoNote" hidden>Modo demo: el pago es una simulación hasta conectar el backend de Mercado Pago.</p>
+  </form>
+  <div id="paySuccess" class="success" hidden>
+    <div class="success__ico">✓</div><h4>¡Listo, ya sos alumna AM Nails!</h4>
+    <p id="payOk"></p><button class="btn btn--primary" id="goCourses">Ir a mis clases</button>
+  </div>
+</div></div>
+
+<div class="toasts" aria-live="polite"></div>
+<script src="https://sdk.mercadopago.com/js/v2" async></script>
+<script src="app.js"></script>
+</body>
+</html>
